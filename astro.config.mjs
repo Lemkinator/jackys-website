@@ -19,6 +19,9 @@ export default defineConfig({
   redirects: {
     '/impressum': '/imprint',
   },
+  // Every page's CSS is a few KiB; a separate file costs a render-blocking
+  // round trip that outweighs caching it.
+  build: { inlineStylesheets: 'always' },
   fonts: [
     {
       provider: fontProviders.google(),
