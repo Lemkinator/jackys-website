@@ -26,7 +26,14 @@ import contactBannerImage from '@/assets/contact/banner.jpg';
   </Banner>
 
   <div class="content" data-reveal="up">
-    <Image src={portraitImage} alt="Jaqueline Lemke spielt Harfe" class="home__portrait" width={360} />
+    <Image
+      src={portraitImage}
+      alt="Jaqueline Lemke spielt Harfe"
+      class="home__portrait"
+      width={440}
+      widths={[220, 330, 440]}
+      sizes="min(220px, 40vw)"
+    />
     <p>
       Als Harfenistin begleite ich Hochzeiten, Taufen, Trauerfeiern, Konzerte und Orchesterprojekte mit klassischer und
       moderner Musik, Filmmusik und Improvisationen und passe mein Spiel dabei ganz individuell an den jeweiligen Anlass
