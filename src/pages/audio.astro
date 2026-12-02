@@ -11,7 +11,11 @@ import bannerImg from '@/assets/audio/banner.jpg';
 const tracks = (await getCollection('tracks')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Hörproben – Jackys Harfe" description="Hörproben von Jaqueline Lemke, Harfenistin" image={bannerImg}>
+<BaseLayout
+  title="Hörproben – Harfenmusik für Hochzeit und Feier – Jackys Harfe"
+  description="Hörproben von Jaqueline Lemke: klassische und moderne Harfenmusik, Filmmusik und Improvisationen für Ihren Anlass am Bodensee."
+  image={bannerImg}
+>
   <Banner
     image={bannerImg}
     title="Hörproben"
