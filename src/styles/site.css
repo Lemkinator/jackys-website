@@ -103,7 +103,7 @@
   /* Color/weight treatment only - sizes independently of whatever tag or
      class it's paired with (e.g. .heading-display for a hero-scale heading). */
   .text-gradient {
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: -0.02em;
     background: linear-gradient(120deg, var(--color-accent), var(--color-accent-2));
     -webkit-background-clip: text;
