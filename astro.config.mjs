@@ -17,7 +17,7 @@ export default defineConfig({
   },
   // Redirect, not a plain rename. The old path is already live/indexed.
   redirects: {
-    '/impressum': '/imprint',
+    '/impressum': '/imprint/',
   },
   // Every page's CSS is a few KiB; a separate file costs a render-blocking
   // round trip that outweighs caching it.

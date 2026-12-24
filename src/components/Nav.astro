@@ -5,16 +5,16 @@ import ThemeToggle from './ThemeToggle.astro';
 
 const links = [
   { label: 'Home', path: '/' },
-  { label: 'Über', path: '/about' },
-  { label: 'Hörproben', path: '/audio' },
-  { label: 'Kontakt', path: '/contact' },
+  { label: 'Über', path: '/about/' },
+  { label: 'Hörproben', path: '/audio/' },
+  { label: 'Kontakt', path: '/contact/' },
 ] as const;
 
 // Drives aria-current and the .navbar__indicator pill, which carries
 // view-transition-name: nav-indicator (site.css).
 const currentPath = Astro.url.pathname;
 function isActive(path: string): boolean {
-  return path === '/' ? currentPath === '/' : currentPath === path || currentPath.startsWith(`${path}/`);
+  return path === '/' ? currentPath === '/' : currentPath.startsWith(path);
 }
 ---
 
