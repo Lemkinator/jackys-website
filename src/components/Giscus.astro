@@ -10,24 +10,44 @@ function toGiscusTerm(pathname: string): string {
 const term = toGiscusTerm(Astro.url.pathname);
 ---
 
-<div data-reveal="up" style="max-width: var(--content-width); margin: 0 auto; padding: 0 var(--space-4);">
-  <script
-    is:inline
-    src="https://giscus.app/client.js"
-    data-repo="Lemkinator/jackys-website"
-    data-repo-id="R_kgDOJEZCMg"
-    data-category="Comments"
-    data-category-id="DIC_kwDOJEZCMs4DEBA4"
-    data-mapping="specific"
-    data-term={term}
-    data-strict="0"
-    data-reactions-enabled="1"
-    data-emit-metadata="0"
-    data-input-position="top"
-    data-theme={new URL('/giscus/transparent-light.css', Astro.url.origin).href}
-    data-lang="de"
-    data-loading="lazy"
-    crossorigin="anonymous"
-    async
-  ></script>
+<div class="comments-embed" data-reveal="up" data-comments-embed>
+  <div class="comments-embed__ghosts" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="comments-embed__panel glass">
+    <h2>Kommentare</h2>
+    <p>
+      Die Kommentare kommen von giscus und GitHub. Beim Laden erhalten beide Dienste Ihre IP-Adresse.{' '}
+      <a href="/privacy/">Datenschutz</a>
+    </p>
+    <label class="embed-remember">
+      <input type="checkbox" data-embed-remember /> Kommentare immer laden
+    </label>
+    <button type="button" class="glass-button" data-embed-load>
+      Kommentare laden
+    </button>
+  </div>
+  <template>
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo="Lemkinator/jackys-website"
+      data-repo-id="R_kgDOJEZCMg"
+      data-category="Comments"
+      data-category-id="DIC_kwDOJEZCMs4DEBA4"
+      data-mapping="specific"
+      data-term={term}
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme={new URL('/giscus/transparent-light.css', Astro.url.origin).href}
+      data-lang="de"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </template>
 </div>
