@@ -1,16 +1,18 @@
 ---
 import Icon from '@/components/Icon.astro';
+import { formatTime } from '@/scripts/audio-player';
 
 interface Props {
   src: string;
   title: string;
+  duration: number;
 }
 
-const { src, title } = Astro.props;
+const { src, title, duration } = Astro.props;
 ---
 
 <div class="audio-player" data-audio-player>
-  <audio preload="metadata" title={title} data-audio-el>
+  <audio preload="none" title={title} data-audio-el>
     <source src={src} type="audio/mpeg" />
     Dein Browser unterstützt das HTML Audio Element nicht.
   </audio>
@@ -28,7 +30,7 @@ const { src, title } = Astro.props;
     type="range"
     class="audio-player__timeline"
     min="0"
-    max="0"
+    max={duration}
     step="0.01"
     value="0"
     aria-label="Abspielposition"
@@ -36,7 +38,7 @@ const { src, title } = Astro.props;
   />
 
   <span class="audio-player__time" data-time>
-    0:00 / 0:00
+    0:00 / {formatTime(duration)}
   </span>
 
   <div class="audio-player__volume" data-volume-group>

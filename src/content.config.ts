@@ -13,6 +13,8 @@ const tracks = defineCollection({
       // URL untouched by the asset pipeline. wrapped.mp3 itself is
       // deliberately not a collection entry, so it never renders here.
       audio: z.string(),
+      // Length in whole seconds, rounded down.
+      duration: z.number().int().positive(),
       coverImage: image(),
       // Screen-reader description of coverImage; also the per-image EU AI
       // Act Art. 50(4) disclosure for the AI-generated cover art.
