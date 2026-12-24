@@ -8,10 +8,8 @@ const tracks = defineCollection({
     z.object({
       title: z.string(),
       composer: z.string(),
-      // Public path, not an import: the mp3s live in public/audio/ so
-      // /audio/wrapped.mp3 (fetched by an external app) keeps its exact
-      // URL untouched by the asset pipeline. wrapped.mp3 itself is
-      // deliberately not a collection entry, so it never renders here.
+      // Public path, not an import: the released NAKBuch app streams
+      // some of these mp3s, so their URLs must not get a build hash.
       audio: z.string(),
       // Length in whole seconds, rounded down.
       duration: z.number().int().positive(),
