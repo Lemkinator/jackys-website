@@ -36,7 +36,11 @@ const tracks = (await getCollection('tracks')).sort((a, b) => a.data.order - b.d
       <Card bgImg={track.data.coverImage} title={track.data.title} revealIndex={i}>
         <Fragment slot="media">
           <p class="card__composer">{track.data.composer}</p>
-          <AudioPlayer src={track.data.audio} title={`${track.data.title} – ${track.data.composer}`} />
+          <AudioPlayer
+            src={track.data.audio}
+            duration={track.data.duration}
+            title={`${track.data.title} – ${track.data.composer}`}
+          />
         </Fragment>
       </Card>
     ))}

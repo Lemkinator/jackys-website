@@ -1,4 +1,4 @@
-function formatTime(seconds: number): string {
+export function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds)) return '0:00';
   const total = Math.floor(seconds);
   const m = Math.floor(total / 60);
@@ -95,6 +95,7 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
     timeline.addEventListener('input', () => {
       audio!.currentTime = Number(timeline.value);
       paintRange(timeline);
+      time.textContent = `${formatTime(Number(timeline.value))} / ${formatTime(Number(timeline.max))}`;
     });
 
     volumeBtn.addEventListener('click', () => {

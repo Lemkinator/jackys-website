@@ -67,13 +67,17 @@ and wire the resulting file in, never generate it here.
 ## Content collections (`src/content.config.ts`)
 
 One collection, **`tracks`**, the Hörproben cards on `/audio`. Frontmatter: `title`, `composer`,
-`audio` (a `public/audio/*.mp3` path string, not an image()-style import), `coverImage`,
-`coverImageAlt`, `order`. Adding a track is a new `.mdx` file plus an MP3 in `public/audio/`; no
+`audio` (a `public/audio/*.mp3` path string, not an image()-style import), `duration` (whole seconds,
+rounded down; the player shows it because the MP3 loads only on play), `coverImage`, `coverImageAlt`,
+`order`. Adding a track is a new `.mdx` file plus an MP3 in `public/audio/`; no
 markup changes needed on `/audio` itself.
 
 `public/audio/wrapped.mp3` is **not** a collection entry and must never become one: an external app
 fetches it at that exact URL, so it has to stay a plain `public/` passthrough file, invisible to the
 site itself.
+
+The released NAKBuch app streams `LaSource.mp3`, `DreiNuesse.mp3` and `Pachelbel.mp3` from
+`https://www.jackys-harfe.de/audio/`. Never rename, move or delete these three files.
 
 ## Design system
 
