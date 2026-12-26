@@ -72,9 +72,6 @@ rounded down; the player shows it because the MP3 loads only on play), `coverIma
 `order`. Adding a track is a new `.mdx` file plus an MP3 in `public/audio/`; no
 markup changes needed on `/audio` itself.
 
-The released NAKBuch app streams `LaSource.mp3`, `DreiNuesse.mp3` and `Pachelbel.mp3` from
-`https://www.jackys-harfe.de/audio/`. Never rename, move or delete these three files.
-
 ## Design system
 
 Hand-written CSS with `@layer` + BEM (no Tailwind), scoped to what this site actually uses:
