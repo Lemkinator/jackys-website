@@ -112,6 +112,9 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
     volumeBtn.addEventListener('pointerdown', (event) => {
       tapOpensSlider = event.pointerType !== 'mouse' && !volumeGroup!.classList.contains('is-expanded');
     });
+    volumeBtn.addEventListener('pointercancel', () => {
+      tapOpensSlider = false;
+    });
 
     volumeBtn.addEventListener('click', () => {
       if (tapOpensSlider) {
