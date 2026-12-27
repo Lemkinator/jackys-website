@@ -59,6 +59,10 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       volumeBtn!.setAttribute('aria-label', muted ? 'Stummschaltung aufheben' : 'Stummschalten');
     }
 
+    function expandVolume(): void {
+      volumeGroup!.classList.add('is-expanded');
+    }
+
     function collapseVolume(): void {
       volumeGroup!.classList.remove('is-expanded');
     }
@@ -98,7 +102,19 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       time.textContent = `${formatTime(Number(timeline.value))} / ${formatTime(Number(timeline.max))}`;
     });
 
+    // Opening the slider moves the button. On touch it therefore opens on click,
+    // because a move between touch and click sends the click to the slider.
+    let tapOpensSlider = false;
+    volumeBtn.addEventListener('pointerdown', (event) => {
+      tapOpensSlider = event.pointerType !== 'mouse' && !volumeGroup!.classList.contains('is-expanded');
+    });
+
     volumeBtn.addEventListener('click', () => {
+      if (tapOpensSlider) {
+        tapOpensSlider = false;
+        expandVolume();
+        return;
+      }
       audio!.muted = !audio!.muted;
       setMuteIcon(audio!.muted);
     });
@@ -110,13 +126,21 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       paintRange(volumeSlider);
     });
 
-    volumeGroup.addEventListener('pointerenter', () => volumeGroup!.classList.add('is-expanded'));
-    volumeGroup.addEventListener('pointerleave', () => {
-      if (!volumeGroup!.matches(':focus-within')) collapseVolume();
+    volumeGroup.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') expandVolume();
     });
-    volumeGroup.addEventListener('focusin', () => volumeGroup!.classList.add('is-expanded'));
-    volumeGroup.addEventListener('focusout', () => {
+    volumeGroup.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !volumeGroup!.matches(':focus-within')) collapseVolume();
+    });
+    volumeGroup.addEventListener('focusin', () => {
+      if (volumeGroup!.querySelector(':focus-visible')) expandVolume();
+    });
+    volumeGroup.addEventListener('focusout', (event) => {
+      if (volumeGroup!.contains(event.relatedTarget as Node | null)) return;
       if (!volumeGroup!.matches(':hover')) collapseVolume();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!volumeGroup!.contains(event.target as Node)) collapseVolume();
     });
 
     paintRange(timeline);
