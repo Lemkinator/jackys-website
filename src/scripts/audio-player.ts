@@ -29,7 +29,8 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
     const timeline = player.querySelector<HTMLInputElement>('[data-timeline]');
     const volumeGroup = player.querySelector<HTMLElement>('[data-volume-group]');
     const volumeBtn = player.querySelector<HTMLButtonElement>('[data-volume-btn]');
-    const iconVolume = player.querySelector<HTMLElement>('[data-icon-vol]');
+    const iconVolumeHigh = player.querySelector<HTMLElement>('[data-icon-vol-high]');
+    const iconVolumeLow = player.querySelector<HTMLElement>('[data-icon-vol-low]');
     const iconVolumeMute = player.querySelector<HTMLElement>('[data-icon-vol-mute]');
     const volumeSlider = player.querySelector<HTMLInputElement>('[data-volume-slider]');
     if (
@@ -41,7 +42,8 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       !timeline ||
       !volumeGroup ||
       !volumeBtn ||
-      !iconVolume ||
+      !iconVolumeHigh ||
+      !iconVolumeLow ||
       !iconVolumeMute ||
       !volumeSlider
     )
@@ -53,10 +55,16 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       playBtn!.setAttribute('aria-label', playing ? 'Pause' : 'Abspielen');
     }
 
-    function setMuteIcon(muted: boolean): void {
-      iconVolume!.hidden = muted;
+    function updateVolumeIcon(): void {
+      const { muted, volume } = audio!;
+      iconVolumeHigh!.hidden = muted || volume < 0.5;
+      iconVolumeLow!.hidden = muted || volume >= 0.5;
       iconVolumeMute!.hidden = !muted;
       volumeBtn!.setAttribute('aria-label', muted ? 'Stummschaltung aufheben' : 'Stummschalten');
+    }
+
+    function expandVolume(): void {
+      volumeGroup!.classList.add('is-expanded');
     }
 
     function collapseVolume(): void {
@@ -98,29 +106,52 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       time.textContent = `${formatTime(Number(timeline.value))} / ${formatTime(Number(timeline.max))}`;
     });
 
+    // Opening the slider moves the button. On touch it therefore opens on click,
+    // because a move between touch and click sends the click to the slider.
+    let tapOpensSlider = false;
+    volumeBtn.addEventListener('pointerdown', (event) => {
+      tapOpensSlider = event.pointerType !== 'mouse' && !volumeGroup!.classList.contains('is-expanded');
+    });
+    volumeBtn.addEventListener('pointercancel', () => {
+      tapOpensSlider = false;
+    });
+
     volumeBtn.addEventListener('click', () => {
+      if (tapOpensSlider) {
+        tapOpensSlider = false;
+        expandVolume();
+        return;
+      }
       audio!.muted = !audio!.muted;
-      setMuteIcon(audio!.muted);
+      updateVolumeIcon();
     });
 
     volumeSlider.addEventListener('input', () => {
       audio!.volume = Number(volumeSlider.value);
       audio!.muted = audio!.volume === 0;
-      setMuteIcon(audio!.muted);
+      updateVolumeIcon();
       paintRange(volumeSlider);
     });
 
-    volumeGroup.addEventListener('pointerenter', () => volumeGroup!.classList.add('is-expanded'));
-    volumeGroup.addEventListener('pointerleave', () => {
-      if (!volumeGroup!.matches(':focus-within')) collapseVolume();
+    volumeGroup.addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse') expandVolume();
     });
-    volumeGroup.addEventListener('focusin', () => volumeGroup!.classList.add('is-expanded'));
-    volumeGroup.addEventListener('focusout', () => {
+    volumeGroup.addEventListener('pointerleave', (event) => {
+      if (event.pointerType === 'mouse' && !volumeGroup!.matches(':focus-within')) collapseVolume();
+    });
+    volumeGroup.addEventListener('focusin', () => {
+      if (volumeGroup!.querySelector(':focus-visible')) expandVolume();
+    });
+    volumeGroup.addEventListener('focusout', (event) => {
+      if (volumeGroup!.contains(event.relatedTarget as Node | null)) return;
       if (!volumeGroup!.matches(':hover')) collapseVolume();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (!volumeGroup!.contains(event.target as Node)) collapseVolume();
     });
 
     paintRange(timeline);
     paintRange(volumeSlider);
-    setMuteIcon(audio.muted);
+    updateVolumeIcon();
   });
 }
