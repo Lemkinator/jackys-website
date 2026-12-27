@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'instagram' | 'email' | 'chevron' | 'play' | 'pause' | 'volume' | 'volume-mute';
+  name: 'instagram' | 'email' | 'chevron' | 'play' | 'pause' | 'volume-high' | 'volume-low' | 'volume-mute';
 }
 
 const { name } = Astro.props;
@@ -12,14 +12,27 @@ const paths: Record<Props['name'], string> = {
     'M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm17.4 2.4-8.4 6-8.4-6h16.8ZM3.6 8.2V17h16.8V8.2L12 14.2l-8.4-6Z',
   // Left-pointing; Gallery.astro rotates 180deg via CSS for "next".
   chevron: 'M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59Z',
-  play: 'M8 5.5v13l11-6.5-11-6.5Z',
-  pause: 'M7 5h4v14H7V5Zm6 0h4v14h-4V5Z',
-  volume: 'M4 9v6h4l5 5V4L8 9H4Zm11.5 3a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 15.5 12Z',
-  'volume-mute':
-    'M4 9v6h4l5 5V4L8 9H4Zm13.61 3 2.44-2.44-1.41-1.41L16.2 10.59l-2.44-2.44-1.41 1.41L14.79 12l-2.44 2.44 1.41 1.41 2.44-2.44 2.44 2.44 1.41-1.41L17.61 12Z',
+  play: 'M8.5 6.5v11l9-5.5Z',
+  pause: 'M8 6h2v12H8V6Zm6 0h2v12h-2V6Z',
+  'volume-high': 'M4.5 9.5h3l4.5-4v13l-4.5-4h-3ZM15.3 9.3a4 4 0 0 1 0 5.4M18 6.8a7.6 7.6 0 0 1 0 10.4',
+  'volume-low': 'M4.5 9.5h3l4.5-4v13l-4.5-4h-3ZM15.3 9.3a4 4 0 0 1 0 5.4',
+  'volume-mute': 'M4.5 9.5h3l4.5-4v13l-4.5-4h-3ZM16 9.6l4.8 4.8M20.8 9.6 16 14.4',
 };
+
+const outlined = name.startsWith('volume');
+const rounded = outlined || name === 'play' || name === 'pause';
 ---
 
-<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" fill="currentColor" aria-hidden="true">
+<svg
+  viewBox="0 0 24 24"
+  width="1.2em"
+  height="1.2em"
+  fill={outlined ? 'none' : 'currentColor'}
+  stroke={rounded ? 'currentColor' : undefined}
+  stroke-width={rounded ? 2 : undefined}
+  stroke-linecap={rounded ? 'round' : undefined}
+  stroke-linejoin={rounded ? 'round' : undefined}
+  aria-hidden="true"
+>
   <path d={paths[name]}></path>
 </svg>

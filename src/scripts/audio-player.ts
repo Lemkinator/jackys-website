@@ -29,7 +29,8 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
     const timeline = player.querySelector<HTMLInputElement>('[data-timeline]');
     const volumeGroup = player.querySelector<HTMLElement>('[data-volume-group]');
     const volumeBtn = player.querySelector<HTMLButtonElement>('[data-volume-btn]');
-    const iconVolume = player.querySelector<HTMLElement>('[data-icon-vol]');
+    const iconVolumeHigh = player.querySelector<HTMLElement>('[data-icon-vol-high]');
+    const iconVolumeLow = player.querySelector<HTMLElement>('[data-icon-vol-low]');
     const iconVolumeMute = player.querySelector<HTMLElement>('[data-icon-vol-mute]');
     const volumeSlider = player.querySelector<HTMLInputElement>('[data-volume-slider]');
     if (
@@ -41,7 +42,8 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       !timeline ||
       !volumeGroup ||
       !volumeBtn ||
-      !iconVolume ||
+      !iconVolumeHigh ||
+      !iconVolumeLow ||
       !iconVolumeMute ||
       !volumeSlider
     )
@@ -53,8 +55,10 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
       playBtn!.setAttribute('aria-label', playing ? 'Pause' : 'Abspielen');
     }
 
-    function setMuteIcon(muted: boolean): void {
-      iconVolume!.hidden = muted;
+    function updateVolumeIcon(): void {
+      const { muted, volume } = audio!;
+      iconVolumeHigh!.hidden = muted || volume < 0.5;
+      iconVolumeLow!.hidden = muted || volume >= 0.5;
       iconVolumeMute!.hidden = !muted;
       volumeBtn!.setAttribute('aria-label', muted ? 'Stummschaltung aufheben' : 'Stummschalten');
     }
@@ -116,13 +120,13 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
         return;
       }
       audio!.muted = !audio!.muted;
-      setMuteIcon(audio!.muted);
+      updateVolumeIcon();
     });
 
     volumeSlider.addEventListener('input', () => {
       audio!.volume = Number(volumeSlider.value);
       audio!.muted = audio!.volume === 0;
-      setMuteIcon(audio!.muted);
+      updateVolumeIcon();
       paintRange(volumeSlider);
     });
 
@@ -145,6 +149,6 @@ export function initAudioPlayers(selector = '[data-audio-player]'): void {
 
     paintRange(timeline);
     paintRange(volumeSlider);
-    setMuteIcon(audio.muted);
+    updateVolumeIcon();
   });
 }

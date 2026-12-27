@@ -43,8 +43,11 @@ const { src, title, duration } = Astro.props;
 
   <div class="audio-player__volume" data-volume-group>
     <button type="button" class="audio-player__volume-btn" aria-label="Stummschalten" data-volume-btn>
-      <span data-icon-vol>
-        <Icon name="volume" />
+      <span data-icon-vol-high>
+        <Icon name="volume-high" />
+      </span>
+      <span data-icon-vol-low hidden>
+        <Icon name="volume-low" />
       </span>
       <span data-icon-vol-mute hidden>
         <Icon name="volume-mute" />
